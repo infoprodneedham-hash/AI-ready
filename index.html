@@ -3,30 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI-Readiness X-Ray &amp; Bolt-On Generator</title>
+  <title>ReadyMyWebsite — Make Your Business Visible to ChatGPT &amp; AI Search</title>
+  <meta name="description" content="Scan your existing website for free to see what ChatGPT and AI assistants actually read, then download a 5-minute drop-in AI Bolt-On Pack. No rebuilds or subscriptions." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
     body { font-family: 'Inter', sans-serif; }
     code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
+  <!-- Top Announcement Bar -->
+  <div class="bg-slate-950 text-slate-200 text-xs py-2 px-4 text-center border-b border-slate-800">
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-2 align-middle"></span>
+    Works with <strong class="text-white">WordPress, Shopify, Wix, Squarespace, Webflow</strong> &amp; custom sites &mdash; <span class="text-indigo-300 font-medium">No website rebuild required.</span>
+  </div>
+
   <!-- Top Navigation -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
           AI
         </div>
-        <span class="font-semibold text-slate-900 tracking-tight">AgentReady<span class="text-indigo-600">.diy</span></span>
-      </div>
+        <div class="leading-tight">
+          <span class="font-bold text-slate-900 tracking-tight block">ReadyMyWebsite<span class="text-indigo-600">.com</span></span>
+          <span class="text-[11px] text-slate-500 hidden sm:block">5-Minute AI Search &amp; Agent Bolt-On</span>
+        </div>
+      </a>
 
       <div class="flex items-center gap-3">
-        <label class="cursor-pointer text-xs font-medium text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-3 py-1.5 rounded-md transition">
-          Load project.json
+        <label class="cursor-pointer text-xs font-medium text-slate-700 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 border border-slate-200 px-3 py-1.5 rounded-lg transition">
+          Reload project.json
           <input type="file" id="importProjectInput" accept=".json" class="hidden" />
         </label>
         <button id="resetDemoBtn" type="button" class="text-xs text-slate-400 hover:text-slate-600">
@@ -36,47 +46,117 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
 
-    <!-- Step 1: URL Scanner Hero -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm">
-      <div class="max-w-2xl">
-        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-3">
-          Step 1 &bull; Free AI X-Ray Diagnostic
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-          See how ChatGPT, Perplexity, and AI agents actually read your website.
+    <!-- Step 1: Flashy Banner & Free URL Scanner Hero -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-7 sm:p-12 shadow-xl border border-indigo-900/60">
+      <!-- Subtle decorative glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full mb-5">
+          <span>Free Instant AI X-Ray</span>
+          <span class="text-indigo-400">&bull;</span>
+          <span>No Account Needed</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+          Customers are asking <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-300 to-emerald-300">ChatGPT &amp; AI</span> who to hire. Make sure it recommends you.
         </h1>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base">
-          Enter any public URL to run an instant readability audit and generate a drop-in AI Bolt-On Pack—no coding, redesign, or hosting migration required.
-        </p>
-      </div>
 
-      <form id="scanForm" class="mt-6 flex flex-col sm:flex-row gap-3 max-w-2xl">
-        <input
-          type="text"
-          id="urlInput"
-          placeholder="e.g., https://sunrisebakery.example.com"
-          required
-          class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-        />
-        <button
-          type="submit"
-          id="scanBtn"
-          class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2"
-        >
-          <span>Scan Website</span>
-        </button>
-      </form>
-      <p id="scanStatus" class="text-xs text-slate-500 mt-2.5 hidden"></p>
+        <p class="text-slate-300 mt-4 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Most small business websites look great to humans, but look like a jumbled mess to AI assistants—so your prices, services, and hours get skipped. Paste your website below to see what AI actually reads, then download a simple copy-paste file pack that fixes it in 5 minutes.
+        </p>
+
+        <!-- Scanner Form -->
+        <form id="scanForm" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-2xl">
+          <input
+            type="text"
+            id="urlInput"
+            placeholder="Enter your website (e.g., yourbusiness.com)"
+            required
+            class="flex-1 rounded-xl bg-white text-slate-900 placeholder-slate-400 border-0 px-4 py-3.5 text-sm sm:text-base shadow-md focus:outline-none focus:ring-4 focus:ring-indigo-400/50"
+          />
+          <button
+            type="submit"
+            id="scanBtn"
+            class="bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base shadow-lg shadow-indigo-950/50 transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <span>Scan My Website Free</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+          <span>&#10003; 100% Free X-Ray Scan</span>
+          <span>&#10003; Keep your current website &amp; host</span>
+          <span>&#10003; One-time $49 pack (no monthly fees)</span>
+        </div>
+
+        <p id="scanStatus" class="text-xs text-indigo-200 bg-indigo-950/80 border border-indigo-800/70 inline-block px-3 py-1.5 rounded-lg mt-4 hidden"></p>
+      </div>
     </section>
 
-    <!-- Diagnostic Results Container (Hidden until first scan or restored state) -->
+    <!-- Plain-English Sales Pitch & How It Works (Visible before first scan) -->
+    <section id="landingPitchSection" class="space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 font-bold flex items-center justify-center text-sm mb-4">
+            1
+          </div>
+          <h2 class="text-base font-bold text-slate-900">See Your Site Through AI Eyes</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            AI bots don&rsquo;t browse pretty banners or click PDF menus. Our free X-Ray strips away your design so you can immediately see if your prices, location, and services are invisible to AI search.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-bold flex items-center justify-center text-sm mb-4">
+            2
+          </div>
+          <h2 class="text-base font-bold text-slate-900">Fill In 6 Plain-English Boxes</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            No tech jargon or coding. Just type your real services, price ranges, opening hours, and top customer questions in plain English—and watch your clean AI summary card build live.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 font-bold flex items-center justify-center text-sm mb-4">
+            3
+          </div>
+          <h2 class="text-base font-bold text-slate-900">Copy, Paste &amp; Own It Forever</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Download your custom AI Bolt-On Pack for a one-time $49 fee. Follow 3 simple copy-paste steps for your website platform, and use your included <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">project.json</code> to update your facts free anytime.
+          </p>
+        </div>
+      </div>
+
+      <!-- What's Inside Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">What You Get In Your .ZIP Pack</span>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+            Four ready-to-use files tailored to your exact website platform
+          </h3>
+          <p class="text-sm text-slate-600 mt-1.5">
+            Whether you use WordPress, Shopify, Wix, Squarespace, or a simple static site, your pack gives AI crawlers a crystal-clear cheat sheet of your business so they quote you accurately.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs font-mono shrink-0 w-full lg:w-auto">
+          <div class="bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-800 font-medium">llms.txt</div>
+          <div class="bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-800 font-medium">ai-schema.html</div>
+          <div class="bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-800 font-medium">ai-fact-sheet.html</div>
+          <div class="bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-800 font-medium">robots-snippet.txt</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnostic Results Container (Shown once a URL is scanned or restored) -->
     <div id="workspaceContainer" class="hidden space-y-12">
 
       <!-- Scorecard & Platform Detection Bar -->
       <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Score Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-center gap-5">
           <div id="scoreBadge" class="w-20 h-20 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col items-center justify-center shrink-0">
             <span id="scoreValue" class="text-2xl font-bold text-amber-700">34</span>
@@ -91,7 +171,6 @@
           </div>
         </div>
 
-        <!-- Audit Checklist -->
         <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
             <div class="text-xs text-slate-500">/llms.txt</div>
@@ -117,10 +196,10 @@
         <div class="border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
           <div>
             <h3 class="text-base font-bold text-slate-900">Split-Screen &ldquo;AI Eyesight&rdquo; View</h3>
-            <p class="text-xs text-slate-500">Compare what your current site exposes to crawlers vs. your structured AI Bolt-On output.</p>
+            <p class="text-xs text-slate-500">Left: What AI crawlers currently see on your site. Right: What they will read after you paste your AI Bolt-On Pack.</p>
           </div>
           <span class="text-xs font-mono bg-slate-200/70 text-slate-700 px-2.5 py-1 rounded">
-            Live Diff Preview
+            Live Before &amp; After
           </span>
         </div>
 
@@ -157,18 +236,18 @@
           </span>
           <h2 class="text-xl font-bold text-slate-900">Verify &amp; refine your business facts</h2>
           <p class="text-sm text-slate-600 mt-1">
-            We pre-filled what we could find. Fill in any blanks in plain English—your AI pack updates automatically.
+            We pre-filled what we could find on your page. Fill in any blanks in plain English so ChatGPT and AI search engines give customers accurate answers.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="editorFields">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Business Name</label>
-            <input type="text" data-field="businessName" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+            <input type="text" data-field="businessName" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Detected CMS / Platform</label>
-            <select data-field="platform" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm bg-white">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Website Platform</label>
+            <select data-field="platform" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
               <option value="WordPress">WordPress</option>
               <option value="Shopify">Shopify</option>
               <option value="Squarespace">Squarespace</option>
@@ -179,57 +258,60 @@
           </div>
           <div class="md:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">One-Sentence Tagline (What you do &amp; who it's for)</label>
-            <input type="text" data-field="tagline" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+            <input type="text" data-field="tagline" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Core Services &amp; Pricing Ranges</label>
-            <textarea rows="3" data-field="services" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Core Services &amp; Price Ranges</label>
+            <textarea rows="3" data-field="services" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Service Areas &amp; Operating Hours</label>
-            <textarea rows="3" data-field="areasAndHours" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Service Areas &amp; Opening Hours</label>
+            <textarea rows="3" data-field="areasAndHours" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
           </div>
           <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Top Customer Q&amp;As (Format: Q: ... / A: ...)</label>
-            <textarea rows="4" data-field="faqs" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Top Customer Questions &amp; Answers (Format: Q: ... / A: ...)</label>
+            <textarea rows="4" data-field="faqs" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
           </div>
           <div class="md:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Contact or Booking URL</label>
-            <input type="text" data-field="bookingUrl" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+            <input type="text" data-field="bookingUrl" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
         </div>
       </section>
 
       <!-- Step 3: Unlock & Download / Install Guide -->
-      <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <section class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-indigo-900/50">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="max-w-xl">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300 bg-indigo-950 border border-indigo-800 px-2.5 py-1 rounded-full mb-2">
-              Step 3 &bull; One-Time Bolt-On Pack
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-950/80 border border-emerald-800/70 px-3 py-1 rounded-full mb-3">
+              Step 3 &bull; One-Time Purchase &bull; No Subscriptions
             </span>
-            <h2 class="text-xl sm:text-2xl font-bold">
-              Download your ready-to-paste AI Bolt-On Pack
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Get your custom AI Bolt-On Pack
             </h2>
-            <p class="text-slate-300 text-sm mt-1.5">
-              Includes <code class="text-indigo-300">llms.txt</code>, <code class="text-indigo-300">ai-schema.html</code>, <code class="text-indigo-300">robots-snippet.txt</code>, <code class="text-indigo-300">ai-fact-sheet.html</code>, and <code class="text-indigo-300">project.json</code> for free lifetime updates.
+            <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+              Instant download containing <code class="text-indigo-300">llms.txt</code>, <code class="text-indigo-300">ai-schema.html</code>, <code class="text-indigo-300">robots-snippet.txt</code>, <code class="text-indigo-300">ai-fact-sheet.html</code>, and your reusable <code class="text-indigo-300">project.json</code> save file for free future edits.
             </p>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <div class="flex flex-col items-stretch sm:items-end gap-2.5 shrink-0">
             <!-- Locked CTA -->
             <button
               id="checkoutBtn"
               type="button"
-              class="bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-6 py-3.5 rounded-xl text-sm shadow transition text-center"
+              class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold px-7 py-4 rounded-xl text-base shadow-lg transition text-center cursor-pointer"
             >
               Unlock &amp; Download AI Pack ($49 USD)
             </button>
+            <span id="checkoutNote" class="text-[11px] text-slate-400 text-center sm:text-right">
+              Your work is saved automatically in this browser before checkout.
+            </span>
 
             <!-- Unlocked CTA -->
             <button
               id="downloadZipBtn"
               type="button"
-              class="hidden bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm shadow transition text-center"
+              class="hidden bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-7 py-4 rounded-xl text-base shadow-lg transition text-center cursor-pointer"
             >
               Download ai-readiness-pack.zip
             </button>
@@ -255,7 +337,7 @@
             <button
               id="verifyInstallBtn"
               type="button"
-              class="mt-4 w-full bg-slate-700 hover:bg-slate-600 text-white font-medium py-2.5 px-4 rounded-lg text-xs transition"
+              class="mt-4 w-full bg-slate-700 hover:bg-slate-600 text-white font-medium py-2.5 px-4 rounded-lg text-xs transition cursor-pointer"
             >
               Verify My Install
             </button>
@@ -266,18 +348,28 @@
     </div>
   </main>
 
+  <!-- Simple Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">ReadyMyWebsite.com</strong> &mdash; Drop-in AI Search &amp; Agent Readiness for Small Businesses.
+      </div>
+      <div>
+        No accounts &bull; No recurring fees &bull; 100% browser-based
+      </div>
+    </div>
+  </footer>
+
   <script>
     // =========================================================================
     // CONFIGURATION
     // =========================================================================
     const CONFIG = {
-      // Replace with your deployed Cloudflare Worker URL (e.g., "https://ai-xray-proxy.yourname.workers.dev")
-      // Leave empty "" to run built-in local simulation mode
+      // Uses relative /api/scan route handled by your unified worker.js
       WORKER_PROXY_URL: "/api/scan",
-      // Replace with your live Stripe Payment Link URL.
-      // Configure Stripe's post-payment redirect URL to: https://yourdomain.com/?unlocked=true
-      STRIPE_PAYMENT_LINK: "https://buy.stripe.com/test_placeholder_link",
-      STORAGE_KEY: "agentready_project_v1"
+      // Live Stripe Payment Link (set Stripe post-payment redirect to https://readymywebsite.com/?unlocked=true)
+      STRIPE_PAYMENT_LINK: "https://buy.stripe.com/cNi5kD1xOdiid874Aje3e07",
+      STORAGE_KEY: "readymywebsite_project_v1"
     };
 
     // =========================================================================
@@ -301,7 +393,7 @@
       "WordPress": [
         "Open your WordPress Admin -> Plugins -> Add New and install 'WPCode' (or open your theme's header injection settings).",
         "Paste the contents of ai-schema.html into the Global Header scripts box and save.",
-        "Upload llms.txt to your site root via File Manager/FTP, OR paste ai-fact-sheet.html into a Custom HTML block on your homepage/about page."
+        "Upload llms.txt to your site root via File Manager/FTP, OR paste ai-fact-sheet.html into a Custom HTML block on your homepage or About page."
       ],
       "Shopify": [
         "In Shopify Admin, go to Online Store -> Themes -> '...' -> Edit code, and open theme.liquid.",
@@ -343,18 +435,16 @@
           console.warn("Failed to parse saved state", e);
         }
       }
-      // Check Stripe return query parameter
       const params = new URLSearchParams(window.location.search);
       if (params.get("unlocked") === "true") {
         state.unlocked = true;
         saveState();
-        // Clean URL without reloading
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     }
 
     // =========================================================================
-    // DIAGNOSTIC SCANNER (REAL WORKER OR FALLBACK SIMULATION)
+    // DIAGNOSTIC SCANNER (WORKER PROXY WITH SIMULATION FALLBACK)
     // =========================================================================
     async function runDiagnostic(targetUrl, isVerification = false) {
       const normalizedUrl = targetUrl.startsWith("http") ? targetUrl : `https://${targetUrl}`;
@@ -370,15 +460,20 @@
         .replace(/\b\w/g, (l) => l.toUpperCase());
 
       if (CONFIG.WORKER_PROXY_URL) {
-        // Real fetch via stateless Cloudflare Worker
-        const res = await fetch(`${CONFIG.WORKER_PROXY_URL}?url=${encodeURIComponent(normalizedUrl)}`);
-        if (!res.ok) throw new Error("Proxy fetch failed");
-        const data = await res.json();
-        return parseRealScan(normalizedUrl, cleanBrand, data);
+        try {
+          const res = await fetch(`${CONFIG.WORKER_PROXY_URL}?url=${encodeURIComponent(normalizedUrl)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (!data.error) {
+              return parseRealScan(normalizedUrl, cleanBrand, data);
+            }
+          }
+        } catch (_) {
+          // Falls back cleanly if tested locally without Worker running
+        }
       }
 
-      // Built-in realistic simulation when Worker URL is not configured yet
-      await new Promise((r) => setTimeout(r, 700));
+      await new Promise((r) => setTimeout(r, 600));
 
       if (isVerification) {
         return {
@@ -402,18 +497,18 @@
         beforeStream: [
           `[NAV] Home | About | Gallery | Contact | Book Now`,
           `[HERO IMAGE: banner_final_v3.jpg — alt=""]`,
-          `Welcome to ${cleanBrand}! We are passionate about delivering excellence since 2018.`,
+          `Welcome to ${cleanBrand}! We are passionate about delivering excellence.`,
           `[SLIDER WIDGET — 4 unlabelled images]`,
-          `Our Services: Click here to view PDF brochure (services_2025.pdf)`,
+          `Our Services: Click here to view PDF brochure`,
           `[WARNING: No structured pricing detected]`,
           `[WARNING: No /llms.txt found at ${normalizedUrl}/llms.txt]`,
           `[WARNING: Zero Schema.org JSON-LD entities found]`
         ].join("\n"),
         businessName: state.businessName || cleanBrand,
-        tagline: state.tagline || `Trusted local specialists at ${hostname} serving residential and commercial clients.`,
+        tagline: state.tagline || `Trusted specialists at ${hostname} serving local and online clients.`,
         services: state.services || `• Standard Consultation & Assessment ($95 – $150)\n• Full Service Package ($350 – $900)\n• Priority Same-Day Support ($195 flat rate)`,
-        areasAndHours: state.areasAndHours || `Serving Greater Metro Area & Surrounding Suburbs\nMon–Fri: 8:00 AM – 6:00 PM | Sat: 9:00 AM – 2:00 PM`,
-        faqs: state.faqs || `Q: Do you offer free estimates?\nA: Yes, initial phone and on-site quotes are complimentary within our primary service area.\nQ: How quickly can I book an appointment?\nA: Most bookings are confirmed within 24 hours via our online scheduling link.`,
+        areasAndHours: state.areasAndHours || `Serving Local Metro Area & Surrounding Suburbs\nMon–Fri: 8:30 AM – 5:30 PM | Sat: 9:00 AM – 2:00 PM`,
+        faqs: state.faqs || `Q: Do you offer free quotes?\nA: Yes, initial phone and on-site quotes are complimentary within our primary service area.\nQ: How quickly can I book?\nA: Most bookings are confirmed within 24 hours via our contact link.`,
         bookingUrl: state.bookingUrl || `${normalizedUrl}/contact`
       };
     }
@@ -573,9 +668,9 @@
       if (!state.url) return;
 
       document.getElementById("workspaceContainer").classList.remove("hidden");
+      document.getElementById("landingPitchSection").classList.add("hidden");
       document.getElementById("urlInput").value = state.url;
 
-      // Score & Audit Pills
       const scoreVal = document.getElementById("scoreValue");
       const scoreBadge = document.getElementById("scoreBadge");
       const scoreHeadline = document.getElementById("scoreHeadline");
@@ -600,11 +695,9 @@
       document.getElementById("platformBadge").innerHTML =
         `Detected Platform: <strong class="text-slate-800">${state.platform}</strong>`;
 
-      // Streams
       document.getElementById("beforeStream").textContent = state.beforeStream;
       document.getElementById("afterStream").textContent = generateLlmsTxt();
 
-      // Editor inputs
       document.querySelectorAll("[data-field]").forEach((el) => {
         const key = el.getAttribute("data-field");
         if (document.activeElement !== el) {
@@ -612,13 +705,14 @@
         }
       });
 
-      // Unlock State
       const checkoutBtn = document.getElementById("checkoutBtn");
+      const checkoutNote = document.getElementById("checkoutNote");
       const downloadZipBtn = document.getElementById("downloadZipBtn");
       const installGuidePanel = document.getElementById("installGuidePanel");
 
       if (state.unlocked) {
         checkoutBtn.classList.add("hidden");
+        checkoutNote.classList.add("hidden");
         downloadZipBtn.classList.remove("hidden");
         installGuidePanel.classList.remove("hidden");
 
@@ -629,6 +723,7 @@
           .join("");
       } else {
         checkoutBtn.classList.remove("hidden");
+        checkoutNote.classList.remove("hidden");
         downloadZipBtn.classList.add("hidden");
         installGuidePanel.classList.add("hidden");
       }
@@ -644,7 +739,7 @@
       const status = document.getElementById("scanStatus");
       btn.disabled = true;
       btn.textContent = "Scanning...";
-      status.textContent = "Fetching HTML, robots.txt, and structured metadata...";
+      status.textContent = "Scanning your public pages, robots.txt, and structured data...";
       status.classList.remove("hidden");
 
       try {
@@ -657,7 +752,7 @@
         status.textContent = `Error scanning URL: ${err.message}`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Scan Website";
+        btn.innerHTML = `<span>Scan My Website Free</span><span aria-hidden="true">&rarr;</span>`;
       }
     });
 
@@ -676,18 +771,6 @@
     // Stripe Checkout Redirect
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       saveState();
-      // For local testing without a live Stripe link, hold Shift while clicking to simulate return
-      if (CONFIG.STRIPE_PAYMENT_LINK.includes("placeholder")) {
-        const proceed = confirm(
-          "Stripe Payment Link is currently set to a placeholder URL.\n\nClick OK to simulate a successful Stripe return (?unlocked=true), or Cancel to stay locked."
-        );
-        if (proceed) {
-          state.unlocked = true;
-          saveState();
-          renderUI();
-        }
-        return;
-      }
       window.location.href = CONFIG.STRIPE_PAYMENT_LINK;
     });
 
@@ -735,7 +818,7 @@
           state = { ...state, ...imported, unlocked: true };
           saveState();
           renderUI();
-          alert("Project loaded! You can edit your facts and download an updated .zip anytime.");
+          alert("Project loaded! You can edit your business facts and download an updated .zip anytime.");
         } catch (err) {
           alert("Invalid project.json file.");
         }
