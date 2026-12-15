@@ -1,0 +1,40 @@
+# ReadyMyWebsite.com
+> Free AI website X-Ray scanner and 5-minute drop-in AI Bolt-On Pack generator that helps small business websites get accurately read and recommended by ChatGPT, Perplexity, Claude, and Google AI Overviews—without rebuilding their website or paying monthly subscriptions.
+
+## What ReadyMyWebsite Does
+- **Free AI X-Ray Diagnostic:** Scans any public website URL to show a split-screen "Before vs. After" view of how LLMs actually read the page, flags missing structured data or buried pricing, calculates an Agent Readiness Score (0–100), and auto-detects the site's CMS platform.
+- **Guided Plain-English Polish:** Lets non-technical website owners enter or refine their business name, tagline, core services and price ranges, service areas, opening hours, top customer Q&As, and booking/contact link in plain English.
+- **5-Minute Drop-In AI Bolt-On Pack (.zip):** Generates ready-to-paste files tailored to the user's platform so AI search engines and assistants can index verified business facts without changing web hosts or redesigning the site.
+
+## Supported Website Platforms
+- WordPress (via WPCode, header injection, or root upload)
+- Shopify (via `theme.liquid` header snippet and Custom Liquid / page block)
+- Squarespace (via Code Injection and Code Block)
+- Wix (via Custom Code Head snippet and HTML Embed element)
+- Webflow (via Project Settings Head Code and Embed component)
+- Static HTML / Custom Hosting (via root `llms.txt`, `<head>` JSON-LD, and `robots.txt`)
+
+## What Is Included in the AI Bolt-On Pack
+- `llms.txt` — Clean, plain-Markdown summary card formatted for LLM and AI agent ingestion.
+- `ai-schema.html` — Copy-paste `Schema.org` JSON-LD (`LocalBusiness` and `FAQPage`) `<script>` block.
+- `ai-fact-sheet.html` — Semantic HTML business fact and Q&A block for platforms that restrict root-level `.txt` file uploads.
+- `robots-snippet.txt` — Permissive crawler rules welcoming `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, and `Google-Extended`.
+- `project.json` — Portable local save file allowing owners to reload their project anytime and download updated packs for free.
+
+## Pricing & Terms
+- **AI X-Ray Diagnostic & Live Preview:** Free (no account or signup required).
+- **Complete AI Bolt-On Pack (.zip):** $49 USD one-time payment (lifetime ownership, zero recurring subscription fees, free future edits via `project.json`).
+
+## Frequently Asked Questions
+Q: Do I need to rebuild my website or switch hosting to make my site AI-ready?
+A: No. ReadyMyWebsite generates drop-in files (`llms.txt`, JSON-LD schema, and a semantic HTML fact sheet) that bolt onto your existing WordPress, Shopify, Wix, Squarespace, Webflow, or static HTML website in about 5 minutes.
+
+Q: Does ReadyMyWebsite require an account or monthly subscription?
+A: No. Running the AI X-Ray scan and previewing your AI summary card is completely free with no login. Downloading the complete `.zip` Bolt-On Pack is a single one-time payment of $49 USD, and the included `project.json` file lets you reload and update your business facts anytime for free.
+
+Q: Why does an existing website need an AI Bolt-On Pack?
+A: Many small business websites trap key details—such as service pricing, service areas, hours, and FAQs—inside images, sliders, or complex layout code. ReadyMyWebsite translates those facts into clean Markdown (`llms.txt`) and `Schema.org` JSON-LD so AI assistants like ChatGPT and Perplexity can quote the business accurately.
+
+## Official Links
+- Website & Free Scanner: https://readymywebsite.com/
+- Sitemap: https://readymywebsite.com/sitemap.xml
