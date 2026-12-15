@@ -847,5 +847,101 @@
     loadState();
     renderUI();
   </script>
+  <!-- Slide-Out Social Share Tab (Paste before </body>) -->
+<div id="rmw-share-drawer" style="position:fixed;right:0;top:50%;transform:translate(100%,-50%);z-index:9999;display:flex;align-items:center;transition:transform 0.28s cubic-bezier(0.16,1,0.3,1);font-family:Inter,system-ui,-apple-system,sans-serif;">
+  <!-- Vertical Toggle Tab -->
+  <button
+    id="rmw-share-toggle"
+    type="button"
+    aria-label="Toggle social share drawer"
+    aria-expanded="false"
+    style="position:absolute;left:0;transform:translateX(-100%);background:#1e1b4b;color:#ffffff;border:1px solid #312e81;border-right:none;border-radius:10px 0 0 10px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:-4px 4px 14px rgba(15,23,42,0.18);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;writing-mode:vertical-rl;text-orientation:mixed;"
+  >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(90deg);margin-bottom:2px;">
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    </svg>
+    Share
+  </button>
+
+  <!-- Slide-Out Panel -->
+  <div style="background:#ffffff;border:1px solid #e2e8f0;border-right:none;border-radius:12px 0 0 12px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:-8px 8px 24px rgba(15,23,42,0.14);min-width:144px;">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;padding:2px 4px;">
+      Share Tool
+    </div>
+
+    <a id="rmw-share-x" href="#" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#0f172a;color:#ffffff;text-decoration:none;font-size:12px;font-weight:600;">
+      <span style="width:16px;text-align:center;font-weight:800;">&#120143;</span> Post on X
+    </a>
+
+    <a id="rmw-share-fb" href="#" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#1877f2;color:#ffffff;text-decoration:none;font-size:12px;font-weight:600;">
+      <span style="width:16px;text-align:center;font-weight:800;">f</span> Facebook
+    </a>
+
+    <a id="rmw-share-li" href="#" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#0a66c2;color:#ffffff;text-decoration:none;font-size:12px;font-weight:600;">
+      <span style="width:16px;text-align:center;font-weight:800;">in</span> LinkedIn
+    </a>
+
+    <button id="rmw-share-copy" type="button" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;cursor:pointer;font-size:12px;font-weight:600;text-align:left;">
+      <span style="width:16px;text-align:center;">&#128279;</span>
+      <span id="rmw-share-copy-label">Copy Link</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const drawer = document.getElementById("rmw-share-drawer");
+    const toggle = document.getElementById("rmw-share-toggle");
+    const copyBtn = document.getElementById("rmw-share-copy");
+    const copyLabel = document.getElementById("rmw-share-copy-label");
+    if (!drawer || !toggle) return;
+
+    const shareUrl = encodeURIComponent("https://readymywebsite.com/");
+    const shareText = encodeURIComponent(
+      "See how ChatGPT & AI assistants actually read your website with this free AI X-Ray scanner:"
+    );
+
+    document.getElementById("rmw-share-x").href =
+      `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`;
+    document.getElementById("rmw-share-fb").href =
+      `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+    document.getElementById("rmw-share-li").href =
+      `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+
+    let isOpen = false;
+    function setOpen(open) {
+      isOpen = open;
+      drawer.style.transform = isOpen ? "translate(0, -50%)" : "translate(100%, -50%)";
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!isOpen);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (isOpen && !drawer.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    copyBtn.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText("https://readymywebsite.com/");
+        copyLabel.textContent = "Copied!";
+        setTimeout(() => {
+          copyLabel.textContent = "Copy Link";
+        }, 1800);
+      } catch (_) {
+        copyLabel.textContent = "Copied!";
+      }
+    });
+  })();
+</script>
 </body>
 </html>
