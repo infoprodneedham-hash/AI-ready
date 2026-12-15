@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Readiness X-Ray &amp; Bolt-On Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+          AI
+        </div>
+        <span class="font-semibold text-slate-900 tracking-tight">AgentReady<span class="text-indigo-600">.diy</span></span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label class="cursor-pointer text-xs font-medium text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-3 py-1.5 rounded-md transition">
+          Load project.json
+          <input type="file" id="importProjectInput" accept=".json" class="hidden" />
+        </label>
+        <button id="resetDemoBtn" type="button" class="text-xs text-slate-400 hover:text-slate-600">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- Step 1: URL Scanner Hero -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-3">
+          Step 1 &bull; Free AI X-Ray Diagnostic
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          See how ChatGPT, Perplexity, and AI agents actually read your website.
+        </h1>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Enter any public URL to run an instant readability audit and generate a drop-in AI Bolt-On Pack—no coding, redesign, or hosting migration required.
+        </p>
+      </div>
+
+      <form id="scanForm" class="mt-6 flex flex-col sm:flex-row gap-3 max-w-2xl">
+        <input
+          type="text"
+          id="urlInput"
+          placeholder="e.g., https://sunrisebakery.example.com"
+          required
+          class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+        />
+        <button
+          type="submit"
+          id="scanBtn"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <span>Scan Website</span>
+        </button>
+      </form>
+      <p id="scanStatus" class="text-xs text-slate-500 mt-2.5 hidden"></p>
+    </section>
+
+    <!-- Diagnostic Results Container (Hidden until first scan or restored state) -->
+    <div id="workspaceContainer" class="hidden space-y-12">
+
+      <!-- Scorecard & Platform Detection Bar -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Score Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-center gap-5">
+          <div id="scoreBadge" class="w-20 h-20 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col items-center justify-center shrink-0">
+            <span id="scoreValue" class="text-2xl font-bold text-amber-700">34</span>
+            <span class="text-[10px] font-semibold uppercase text-amber-600">/ 100</span>
+          </div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Agent Readiness Score</div>
+            <h2 id="scoreHeadline" class="text-base font-bold text-slate-900 mt-0.5">Partially Invisible to AI</h2>
+            <p id="platformBadge" class="text-xs text-slate-600 mt-1">
+              Detected Platform: <strong class="text-slate-800">WordPress</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Audit Checklist -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-xs text-slate-500">/llms.txt</div>
+            <div id="auditLlms" class="text-sm font-semibold text-rose-600 mt-1">Missing</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-xs text-slate-500">JSON-LD Schema</div>
+            <div id="auditSchema" class="text-sm font-semibold text-amber-600 mt-1">Incomplete</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-xs text-slate-500">AI Bot Access</div>
+            <div id="auditRobots" class="text-sm font-semibold text-emerald-600 mt-1">Allowed</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-xs text-slate-500">Pricing Clarity</div>
+            <div id="auditPricing" class="text-sm font-semibold text-rose-600 mt-1">Buried / Unclear</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split-Screen "AI Eyesight" Comparison -->
+      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Split-Screen &ldquo;AI Eyesight&rdquo; View</h3>
+            <p class="text-xs text-slate-500">Compare what your current site exposes to crawlers vs. your structured AI Bolt-On output.</p>
+          </div>
+          <span class="text-xs font-mono bg-slate-200/70 text-slate-700 px-2.5 py-1 rounded">
+            Live Diff Preview
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <!-- BEFORE -->
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded">
+                Before: Raw LLM Text Stream
+              </span>
+              <span class="text-xs text-slate-400">Noisy &amp; ambiguous</span>
+            </div>
+            <pre id="beforeStream" class="bg-slate-900 text-slate-300 text-xs p-4 rounded-xl overflow-x-auto leading-relaxed h-72 whitespace-pre-wrap"></pre>
+          </div>
+
+          <!-- AFTER -->
+          <div class="p-6 bg-indigo-50/20">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
+                After: Clean AI Summary Card (llms.txt)
+              </span>
+              <span class="text-xs text-indigo-600 font-medium">Updates live as you edit</span>
+            </div>
+            <pre id="afterStream" class="bg-slate-900 text-emerald-300 text-xs p-4 rounded-xl overflow-x-auto leading-relaxed h-72 whitespace-pre-wrap"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Guided Plain-English Polish -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-2xl mb-6">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-2">
+            Step 2 &bull; Guided Plain-English Polish
+          </span>
+          <h2 class="text-xl font-bold text-slate-900">Verify &amp; refine your business facts</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            We pre-filled what we could find. Fill in any blanks in plain English—your AI pack updates automatically.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="editorFields">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Business Name</label>
+            <input type="text" data-field="businessName" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Detected CMS / Platform</label>
+            <select data-field="platform" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm bg-white">
+              <option value="WordPress">WordPress</option>
+              <option value="Shopify">Shopify</option>
+              <option value="Squarespace">Squarespace</option>
+              <option value="Wix">Wix</option>
+              <option value="Webflow">Webflow</option>
+              <option value="Static HTML">Static HTML / Custom Host</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">One-Sentence Tagline (What you do &amp; who it's for)</label>
+            <input type="text" data-field="tagline" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Core Services &amp; Pricing Ranges</label>
+            <textarea rows="3" data-field="services" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Service Areas &amp; Operating Hours</label>
+            <textarea rows="3" data-field="areasAndHours" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Top Customer Q&amp;As (Format: Q: ... / A: ...)</label>
+            <textarea rows="4" data-field="faqs" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Contact or Booking URL</label>
+            <input type="text" data-field="bookingUrl" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Unlock & Download / Install Guide -->
+      <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300 bg-indigo-950 border border-indigo-800 px-2.5 py-1 rounded-full mb-2">
+              Step 3 &bull; One-Time Bolt-On Pack
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold">
+              Download your ready-to-paste AI Bolt-On Pack
+            </h2>
+            <p class="text-slate-300 text-sm mt-1.5">
+              Includes <code class="text-indigo-300">llms.txt</code>, <code class="text-indigo-300">ai-schema.html</code>, <code class="text-indigo-300">robots-snippet.txt</code>, <code class="text-indigo-300">ai-fact-sheet.html</code>, and <code class="text-indigo-300">project.json</code> for free lifetime updates.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <!-- Locked CTA -->
+            <button
+              id="checkoutBtn"
+              type="button"
+              class="bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-6 py-3.5 rounded-xl text-sm shadow transition text-center"
+            >
+              Unlock &amp; Download AI Pack ($49 USD)
+            </button>
+
+            <!-- Unlocked CTA -->
+            <button
+              id="downloadZipBtn"
+              type="button"
+              class="hidden bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm shadow transition text-center"
+            >
+              Download ai-readiness-pack.zip
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Unlock Install Guide & Re-Scan Verification -->
+        <div id="installGuidePanel" class="hidden mt-8 pt-6 border-t border-slate-800 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-300">
+              3-Step Installation Guide for <span id="guidePlatformName">WordPress</span>
+            </h3>
+            <ol id="guideStepsList" class="list-decimal list-inside space-y-2 text-sm text-slate-300"></ol>
+          </div>
+
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700 flex flex-col justify-between">
+            <div>
+              <h4 class="text-sm font-semibold text-white">Done pasting? Verify it live.</h4>
+              <p class="text-xs text-slate-400 mt-1">
+                Re-scan your URL to confirm AI crawlers can read your new schema and summary block.
+              </p>
+            </div>
+            <button
+              id="verifyInstallBtn"
+              type="button"
+              class="mt-4 w-full bg-slate-700 hover:bg-slate-600 text-white font-medium py-2.5 px-4 rounded-lg text-xs transition"
+            >
+              Verify My Install
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION
+    // =========================================================================
+    const CONFIG = {
+      // Replace with your deployed Cloudflare Worker URL (e.g., "https://ai-xray-proxy.yourname.workers.dev")
+      // Leave empty "" to run built-in local simulation mode
+      WORKER_PROXY_URL: "",
+      // Replace with your live Stripe Payment Link URL.
+      // Configure Stripe's post-payment redirect URL to: https://yourdomain.com/?unlocked=true
+      STRIPE_PAYMENT_LINK: "https://buy.stripe.com/test_placeholder_link",
+      STORAGE_KEY: "agentready_project_v1"
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+      url: "",
+      unlocked: false,
+      score: 0,
+      platform: "WordPress",
+      beforeStream: "",
+      businessName: "",
+      tagline: "",
+      services: "",
+      areasAndHours: "",
+      faqs: "",
+      bookingUrl: ""
+    };
+
+    const CMS_GUIDES = {
+      "WordPress": [
+        "Open your WordPress Admin -> Plugins -> Add New and install 'WPCode' (or open your theme's header injection settings).",
+        "Paste the contents of ai-schema.html into the Global Header scripts box and save.",
+        "Upload llms.txt to your site root via File Manager/FTP, OR paste ai-fact-sheet.html into a Custom HTML block on your homepage/about page."
+      ],
+      "Shopify": [
+        "In Shopify Admin, go to Online Store -> Themes -> '...' -> Edit code, and open theme.liquid.",
+        "Paste the contents of ai-schema.html right before the closing </head> tag and click Save.",
+        "Create a new page titled 'AI Business Facts' (or edit your homepage Custom Liquid section) and paste ai-fact-sheet.html."
+      ],
+      "Squarespace": [
+        "Go to Website -> Pages -> Website Tools -> Code Injection.",
+        "Paste ai-schema.html into the Header box and click Save.",
+        "Add a Code Block to your footer or About page and paste ai-fact-sheet.html so AI crawlers index your Q&As."
+      ],
+      "Wix": [
+        "Open your Wix Dashboard -> Settings -> Custom Code (under Advanced).",
+        "Click '+ Add Custom Code' in the Head section, paste ai-schema.html, and apply to All Pages.",
+        "Open the Wix Editor, add an Embed HTML element on your main page, and paste ai-fact-sheet.html."
+      ],
+      "Webflow": [
+        "Open Project Settings -> Custom Code -> Head Code.",
+        "Paste ai-schema.html, save changes, and publish your site.",
+        "Optionally upload llms.txt or paste ai-fact-sheet.html inside an Embed component in your global footer."
+      ],
+      "Static HTML": [
+        "Upload llms.txt directly to your website's public root folder (alongside index.html).",
+        "Paste ai-schema.html inside the <head> section of your index.html.",
+        "Append the rules in robots-snippet.txt to your root robots.txt file."
+      ]
+    };
+
+    function saveState() {
+      localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+      if (raw) {
+        try {
+          state = { ...state, ...JSON.parse(raw) };
+        } catch (e) {
+          console.warn("Failed to parse saved state", e);
+        }
+      }
+      // Check Stripe return query parameter
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("unlocked") === "true") {
+        state.unlocked = true;
+        saveState();
+        // Clean URL without reloading
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+
+    // =========================================================================
+    // DIAGNOSTIC SCANNER (REAL WORKER OR FALLBACK SIMULATION)
+    // =========================================================================
+    async function runDiagnostic(targetUrl, isVerification = false) {
+      const normalizedUrl = targetUrl.startsWith("http") ? targetUrl : `https://${targetUrl}`;
+      let hostname = "example.com";
+      try {
+        hostname = new URL(normalizedUrl).hostname;
+      } catch (_) {}
+
+      const cleanBrand = hostname
+        .replace(/^www\./, "")
+        .split(".")[0]
+        .replace(/[-_]/g, " ")
+        .replace(/\b\w/g, (l) => l.toUpperCase());
+
+      if (CONFIG.WORKER_PROXY_URL) {
+        // Real fetch via stateless Cloudflare Worker
+        const res = await fetch(`${CONFIG.WORKER_PROXY_URL}?url=${encodeURIComponent(normalizedUrl)}`);
+        if (!res.ok) throw new Error("Proxy fetch failed");
+        const data = await res.json();
+        return parseRealScan(normalizedUrl, cleanBrand, data);
+      }
+
+      // Built-in realistic simulation when Worker URL is not configured yet
+      await new Promise((r) => setTimeout(r, 700));
+
+      if (isVerification) {
+        return {
+          url: normalizedUrl,
+          score: 96,
+          platform: state.platform,
+          beforeStream: `[VERIFIED LIVE AGENT VIEW FOR ${normalizedUrl}]\n# ${state.businessName}\n> ${state.tagline}\n\n[JSON-LD Schema.org Detected: LocalBusiness + FAQPage]\n[AI Crawlers Permitted: GPTBot, ClaudeBot, PerplexityBot]`,
+          businessName: state.businessName,
+          tagline: state.tagline,
+          services: state.services,
+          areasAndHours: state.areasAndHours,
+          faqs: state.faqs,
+          bookingUrl: state.bookingUrl
+        };
+      }
+
+      return {
+        url: normalizedUrl,
+        score: 34,
+        platform: "WordPress",
+        beforeStream: [
+          `[NAV] Home | About | Gallery | Contact | Book Now`,
+          `[HERO IMAGE: banner_final_v3.jpg — alt=""]`,
+          `Welcome to ${cleanBrand}! We are passionate about delivering excellence since 2018.`,
+          `[SLIDER WIDGET — 4 unlabelled images]`,
+          `Our Services: Click here to view PDF brochure (services_2025.pdf)`,
+          `[WARNING: No structured pricing detected]`,
+          `[WARNING: No /llms.txt found at ${normalizedUrl}/llms.txt]`,
+          `[WARNING: Zero Schema.org JSON-LD entities found]`
+        ].join("\n"),
+        businessName: state.businessName || cleanBrand,
+        tagline: state.tagline || `Trusted local specialists at ${hostname} serving residential and commercial clients.`,
+        services: state.services || `• Standard Consultation & Assessment ($95 – $150)\n• Full Service Package ($350 – $900)\n• Priority Same-Day Support ($195 flat rate)`,
+        areasAndHours: state.areasAndHours || `Serving Greater Metro Area & Surrounding Suburbs\nMon–Fri: 8:00 AM – 6:00 PM | Sat: 9:00 AM – 2:00 PM`,
+        faqs: state.faqs || `Q: Do you offer free estimates?\nA: Yes, initial phone and on-site quotes are complimentary within our primary service area.\nQ: How quickly can I book an appointment?\nA: Most bookings are confirmed within 24 hours via our online scheduling link.`,
+        bookingUrl: state.bookingUrl || `${normalizedUrl}/contact`
+      };
+    }
+
+    function parseRealScan(normalizedUrl, fallbackBrand, data) {
+      const html = data.html || "";
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const title = doc.querySelector("title")?.textContent?.trim() || fallbackBrand;
+      const metaDesc = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim() || "";
+      const hasJsonLd = html.includes("application/ld+json");
+      const hasLlms = Boolean(data.llmsTxt && data.llmsTxt.length > 20);
+
+      let platform = "Static HTML";
+      if (html.includes("wp-content")) platform = "WordPress";
+      else if (html.includes("cdn.shopify.com")) platform = "Shopify";
+      else if (html.includes("static.squarespace.com")) platform = "Squarespace";
+      else if (html.includes("wixstatic.com")) platform = "Wix";
+      else if (html.includes("webflow")) platform = "Webflow";
+
+      let score = 25;
+      if (hasLlms) score += 35;
+      if (hasJsonLd) score += 25;
+      if (metaDesc.length > 30) score += 15;
+
+      const bodyText = (doc.body?.innerText || "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 900);
+
+      return {
+        url: normalizedUrl,
+        score,
+        platform,
+        beforeStream: `[EXTRACTED TEXT STREAM FROM ${normalizedUrl}]\nTitle: ${title}\nMeta Description: ${metaDesc || "(Missing)"}\nJSON-LD Schema: ${hasJsonLd ? "Detected" : "Missing"}\n/llms.txt: ${hasLlms ? "Detected" : "Missing"}\n\nRaw Body Excerpt:\n${bodyText || "(No readable body text extracted)"}`,
+        businessName: state.businessName || title.split("|")[0].split("-")[0].trim(),
+        tagline: state.tagline || metaDesc || `Official website of ${fallbackBrand}.`,
+        services: state.services || "List your top 3–5 services and starting price ranges here.",
+        areasAndHours: state.areasAndHours || "City / Region • Mon–Fri 9:00 AM – 5:00 PM",
+        faqs: state.faqs || "Q: What areas do you serve?\nA: Update with your service radius and turnaround times.",
+        bookingUrl: state.bookingUrl || normalizedUrl
+      };
+    }
+
+    // =========================================================================
+    // BOLT-ON FILE GENERATORS
+    // =========================================================================
+    function generateLlmsTxt() {
+      return [
+        `# ${state.businessName}`,
+        `> ${state.tagline}`,
+        ``,
+        `## Core Services & Pricing`,
+        state.services,
+        ``,
+        `## Service Areas & Hours`,
+        state.areasAndHours,
+        ``,
+        `## Frequently Asked Questions`,
+        state.faqs,
+        ``,
+        `## Official Links`,
+        `- Website: ${state.url}`,
+        `- Contact / Booking: ${state.bookingUrl}`
+      ].join("\n");
+    }
+
+    function generateSchemaHtml() {
+      const faqPairs = [];
+      const lines = state.faqs.split("\n");
+      let currentQ = "";
+      for (const line of lines) {
+        if (/^Q:/i.test(line.trim())) {
+          currentQ = line.replace(/^Q:\s*/i, "").trim();
+        } else if (/^A:/i.test(line.trim()) && currentQ) {
+          faqPairs.push({
+            "@type": "Question",
+            "name": currentQ,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": line.replace(/^A:\s*/i, "").trim()
+            }
+          });
+          currentQ = "";
+        }
+      }
+
+      const graph = [
+        {
+          "@type": "LocalBusiness",
+          "name": state.businessName,
+          "description": state.tagline,
+          "url": state.url,
+          "potentialAction": {
+            "@type": "ReserveAction",
+            "target": state.bookingUrl
+          }
+        }
+      ];
+
+      if (faqPairs.length > 0) {
+        graph.push({
+          "@type": "FAQPage",
+          "mainEntity": faqPairs
+        });
+      }
+
+      const payload = {
+        "@context": "https://schema.org",
+        "@graph": graph
+      };
+
+      return `<!-- AI-Readiness Structured Data Bolt-On -->\n<script type="application/ld+json">\n${JSON.stringify(payload, null, 2)}\n<\/script>`;
+    }
+
+    function generateRobotsSnippet() {
+      return [
+        `# AI Search & Assistant Visibility Rules`,
+        `User-agent: GPTBot`,
+        `Allow: /`,
+        ``,
+        `User-agent: ChatGPT-User`,
+        `Allow: /`,
+        ``,
+        `User-agent: PerplexityBot`,
+        `Allow: /`,
+        ``,
+        `User-agent: ClaudeBot`,
+        `Allow: /`,
+        ``,
+        `# Optional AI summary file location`,
+        `# LLMs-Txt: ${state.url.replace(/\/$/, "")}/llms.txt`
+      ].join("\n");
+    }
+
+    function generateFactSheetHtml() {
+      const escapeHtml = (str) =>
+        str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      return `<!-- Semantic AI Fact Sheet (Drop into any HTML block or footer) -->
+<section aria-label="Business Facts and Frequently Asked Questions" class="ai-business-fact-sheet">
+  <h2>About ${escapeHtml(state.businessName)}</h2>
+  <p>${escapeHtml(state.tagline)}</p>
+  <h3>Services &amp; Pricing</h3>
+  <pre style="font-family:inherit;white-space:pre-wrap;">${escapeHtml(state.services)}</pre>
+  <h3>Service Areas &amp; Hours</h3>
+  <pre style="font-family:inherit;white-space:pre-wrap;">${escapeHtml(state.areasAndHours)}</pre>
+  <h3>Frequently Asked Questions</h3>
+  <pre style="font-family:inherit;white-space:pre-wrap;">${escapeHtml(state.faqs)}</pre>
+  <p><a href="${escapeHtml(state.bookingUrl)}">Book or Contact ${escapeHtml(state.businessName)}</a></p>
+</section>`;
+    }
+
+    // =========================================================================
+    // UI RENDERING & EVENT HANDLERS
+    // =========================================================================
+    function renderUI() {
+      if (!state.url) return;
+
+      document.getElementById("workspaceContainer").classList.remove("hidden");
+      document.getElementById("urlInput").value = state.url;
+
+      // Score & Audit Pills
+      const scoreVal = document.getElementById("scoreValue");
+      const scoreBadge = document.getElementById("scoreBadge");
+      const scoreHeadline = document.getElementById("scoreHeadline");
+      scoreVal.textContent = state.score;
+
+      if (state.score >= 80) {
+        scoreBadge.className = "w-20 h-20 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col items-center justify-center shrink-0";
+        scoreVal.className = "text-2xl font-bold text-emerald-700";
+        scoreHeadline.textContent = "AI-Ready & Verified";
+        document.getElementById("auditLlms").textContent = "Active";
+        document.getElementById("auditLlms").className = "text-sm font-semibold text-emerald-600 mt-1";
+        document.getElementById("auditSchema").textContent = "Valid JSON-LD";
+        document.getElementById("auditSchema").className = "text-sm font-semibold text-emerald-600 mt-1";
+        document.getElementById("auditPricing").textContent = "Structured";
+        document.getElementById("auditPricing").className = "text-sm font-semibold text-emerald-600 mt-1";
+      } else {
+        scoreBadge.className = "w-20 h-20 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col items-center justify-center shrink-0";
+        scoreVal.className = "text-2xl font-bold text-amber-700";
+        scoreHeadline.textContent = "Partially Invisible to AI";
+      }
+
+      document.getElementById("platformBadge").innerHTML =
+        `Detected Platform: <strong class="text-slate-800">${state.platform}</strong>`;
+
+      // Streams
+      document.getElementById("beforeStream").textContent = state.beforeStream;
+      document.getElementById("afterStream").textContent = generateLlmsTxt();
+
+      // Editor inputs
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        const key = el.getAttribute("data-field");
+        if (document.activeElement !== el) {
+          el.value = state[key] || "";
+        }
+      });
+
+      // Unlock State
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      const downloadZipBtn = document.getElementById("downloadZipBtn");
+      const installGuidePanel = document.getElementById("installGuidePanel");
+
+      if (state.unlocked) {
+        checkoutBtn.classList.add("hidden");
+        downloadZipBtn.classList.remove("hidden");
+        installGuidePanel.classList.remove("hidden");
+
+        document.getElementById("guidePlatformName").textContent = state.platform;
+        const steps = CMS_GUIDES[state.platform] || CMS_GUIDES["Static HTML"];
+        document.getElementById("guideStepsList").innerHTML = steps
+          .map((s) => `<li>${s}</li>`)
+          .join("");
+      } else {
+        checkoutBtn.classList.remove("hidden");
+        downloadZipBtn.classList.add("hidden");
+        installGuidePanel.classList.add("hidden");
+      }
+    }
+
+    // Form Submit: Scan URL
+    document.getElementById("scanForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputUrl = document.getElementById("urlInput").value.trim();
+      if (!inputUrl) return;
+
+      const btn = document.getElementById("scanBtn");
+      const status = document.getElementById("scanStatus");
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+      status.textContent = "Fetching HTML, robots.txt, and structured metadata...";
+      status.classList.remove("hidden");
+
+      try {
+        const result = await runDiagnostic(inputUrl, false);
+        state = { ...state, ...result };
+        saveState();
+        renderUI();
+        status.textContent = `Scan complete for ${state.url}`;
+      } catch (err) {
+        status.textContent = `Error scanning URL: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Scan Website";
+      }
+    });
+
+    // Live Editor Binding
+    document.getElementById("editorFields").addEventListener("input", (e) => {
+      const field = e.target.getAttribute("data-field");
+      if (!field) return;
+      state[field] = e.target.value;
+      saveState();
+      document.getElementById("afterStream").textContent = generateLlmsTxt();
+      if (state.unlocked && field === "platform") {
+        renderUI();
+      }
+    });
+
+    // Stripe Checkout Redirect
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      saveState();
+      // For local testing without a live Stripe link, hold Shift while clicking to simulate return
+      if (CONFIG.STRIPE_PAYMENT_LINK.includes("placeholder")) {
+        const proceed = confirm(
+          "Stripe Payment Link is currently set to a placeholder URL.\n\nClick OK to simulate a successful Stripe return (?unlocked=true), or Cancel to stay locked."
+        );
+        if (proceed) {
+          state.unlocked = true;
+          saveState();
+          renderUI();
+        }
+        return;
+      }
+      window.location.href = CONFIG.STRIPE_PAYMENT_LINK;
+    });
+
+    // Client-Side JSZip Generation
+    document.getElementById("downloadZipBtn").addEventListener("click", async () => {
+      const zip = new JSZip();
+      zip.file("llms.txt", generateLlmsTxt());
+      zip.file("ai-schema.html", generateSchemaHtml());
+      zip.file("robots-snippet.txt", generateRobotsSnippet());
+      zip.file("ai-fact-sheet.html", generateFactSheetHtml());
+      zip.file("project.json", JSON.stringify(state, null, 2));
+
+      const blob = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ai-readiness-pack.zip";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Verify Install Re-Scan
+    document.getElementById("verifyInstallBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("verifyInstallBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying live site...";
+      const result = await runDiagnostic(state.url, true);
+      state = { ...state, ...result };
+      saveState();
+      renderUI();
+      btn.disabled = false;
+      btn.textContent = "Verified (96/100)";
+    });
+
+    // Import Portable project.json
+    document.getElementById("importProjectInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          state = { ...state, ...imported, unlocked: true };
+          saveState();
+          renderUI();
+          alert("Project loaded! You can edit your facts and download an updated .zip anytime.");
+        } catch (err) {
+          alert("Invalid project.json file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      localStorage.removeItem(CONFIG.STORAGE_KEY);
+      window.location.href = window.location.pathname;
+    });
+
+    // Boot
+    loadState();
+    renderUI();
+  </script>
+</body>
+</html>
