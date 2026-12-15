@@ -1,74 +1,44 @@
 export default {
-  async fetch(request) {
-    const corsHeaders = {
-      "Access-Control-Allow-Origin": "*", // Lock down to your production domain once deployed
-      "Access-Control-Allow-Methods": "GET, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-      "Content-Type": "application/json"
-    };
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
-    }
-
-    const { searchParams } = new URL(request.url);
-    const target = searchParams.get("url");
-
-    if (!target) {
-      return new Response(JSON.stringify({ error: "Missing ?url= parameter" }), {
-        status: 400,
-        headers: corsHeaders
-      });
-    }
-
-    try {
-      const parsed = new URL(target);
-      if (!["http:", "https:"].includes(parsed.protocol)) {
-        throw new Error("Invalid protocol");
+    // 1. Handle API scan requests
+    if (url.pathname === "/api/scan") {
+      const target = url.searchParams.get("url");
+      if (!target) {
+        return Response.json({ error: "Missing ?url= parameter" }, { status: 400 });
       }
 
-      const origin = parsed.origin;
-      const fetchOpts = {
-        headers: {
-          "User-Agent": "AgentReadyDiagnosticBot/1.0 (+https://agentready.diy)"
-        },
-        redirect: "follow"
-      };
+      try {
+        const parsed = new URL(target);
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+          throw new Error("Invalid protocol");
+        }
 
-      // Fetch HTML, robots.txt, and llms.txt in parallel
-      const [htmlRes, robotsRes, llmsRes] = await Promise.allSettled([
-        fetch(parsed.toString(), fetchOpts),
-        fetch(`${origin}/robots.txt`, fetchOpts),
-        fetch(`${origin}/llms.txt`, fetchOpts)
-      ]);
+        const origin = parsed.origin;
+        const fetchOpts = {
+          headers: { "User-Agent": "AgentReadyDiagnosticBot/1.0" },
+          redirect: "follow"
+        };
 
-      const html =
-        htmlRes.status === "fulfilled" && htmlRes.value.ok
-          ? await htmlRes.value.text()
-          : "";
-      const robotsTxt =
-        robotsRes.status === "fulfilled" && robotsRes.value.ok
-          ? await robotsRes.value.text()
-          : "";
-      const llmsTxt =
-        llmsRes.status === "fulfilled" && llmsRes.value.ok
-          ? await llmsRes.value.text()
-          : "";
+        const [htmlRes, robotsRes, llmsRes] = await Promise.allSettled([
+          fetch(parsed.toString(), fetchOpts),
+          fetch(`${origin}/robots.txt`, fetchOpts),
+          fetch(`${origin}/llms.txt`, fetchOpts)
+        ]);
 
-      return new Response(
-        JSON.stringify({
+        return Response.json({
           url: parsed.toString(),
-          html: html.slice(0, 250000), // Cap payload size
-          robotsTxt: robotsTxt.slice(0, 20000),
-          llmsTxt: llmsTxt.slice(0, 20000)
-        }),
-        { status: 200, headers: corsHeaders }
-      );
-    } catch (err) {
-      return new Response(JSON.stringify({ error: err.message }), {
-        status: 500,
-        headers: corsHeaders
-      });
+          html: htmlRes.status === "fulfilled" && htmlRes.value.ok ? (await htmlRes.value.text()).slice(0, 250000) : "",
+          robotsTxt: robotsRes.status === "fulfilled" && robotsRes.value.ok ? (await robotsRes.value.text()).slice(0, 20000) : "",
+          llmsTxt: llmsRes.status === "fulfilled" && llmsRes.value.ok ? (await llmsRes.value.text()).slice(0, 20000) : ""
+        });
+      } catch (err) {
+        return Response.json({ error: err.message }, { status: 500 });
+      }
     }
+
+    // 2. Serve public/index.html for all normal page visits
+    return env.ASSETS.fetch(request);
   }
 };
